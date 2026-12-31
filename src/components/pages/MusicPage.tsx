@@ -99,7 +99,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
   return (
     <div className="space-y-6 pb-28 pt-2 max-w-4xl mx-auto px-4 sm:px-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/12 pb-4">
         <div>
           <div className="flex items-center gap-1.5 text-purple-400 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -129,7 +129,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
         Contains rotating vinyl visual without mounting duplicate audio streams.
       */}
       {activeAudio && (
-        <GlassCard className="p-5 sm:p-7 border-purple-500/40 bg-gradient-to-br from-[#181433]/90 to-[#121026]/90 space-y-5 shadow-xl shadow-purple-950/20">
+        <GlassCard className="p-5 sm:p-7 liquid-glass-strong space-y-5">
           <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-7">
             {/* Vinyl Record Visual */}
             <div className="relative shrink-0">
@@ -314,8 +314,8 @@ export const MusicPage: React.FC<MusicPageProps> = ({
             onClick={() => setFilterType(type)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
               filterType === type
-                ? 'bg-purple-500 text-white font-semibold shadow-sm'
-                : 'bg-[#14142b] text-slate-300 hover:text-white border border-slate-800'
+                ? 'liquid-glass-btn-primary font-semibold'
+                : 'liquid-glass-btn text-slate-200/85 hover:text-white'
             }`}
           >
             {type === 'all' ? '✨ Semua Audio' : type === 'song' ? '🎵 Lagu' : '🎙️ Pesan Suara'}
@@ -325,7 +325,7 @@ export const MusicPage: React.FC<MusicPageProps> = ({
 
       {/* Audio List */}
       {filteredAudios.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl bg-[#131328] border border-dashed border-slate-800 p-6 space-y-3">
+        <div className="py-16 text-center rounded-2xl liquid-glass border-dashed border-white/18 p-6 space-y-3">
           <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center mx-auto text-2xl">
             🎵
           </div>
@@ -363,8 +363,8 @@ export const MusicPage: React.FC<MusicPageProps> = ({
                 }}
                 className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 cursor-pointer transition-all ${
                   isThisPlaying
-                    ? 'bg-purple-950/40 border-purple-500/50 shadow-md shadow-purple-950/30'
-                    : 'bg-[#131328] border-slate-800 hover:border-purple-500/30 hover:bg-[#161633]'
+                    ? 'liquid-glass-strong border-purple-400/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_12px_32px_rgba(168,85,247,0.22)]'
+                    : 'liquid-glass liquid-glass-hover'
                 }`}
               >
                 <div className="flex items-center gap-3 min-w-0">

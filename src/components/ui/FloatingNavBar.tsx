@@ -1,18 +1,15 @@
-import React, { useState } from 'react';
-import { 
-  Home, 
-  Image as ImageIcon, 
-  Mail, 
-  StickyNote, 
-  Music, 
-  CalendarHeart, 
-  Plus, 
-  Settings, 
-  LogOut,
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  Home,
+  Image as ImageIcon,
+  Mail,
+  StickyNote,
+  MoreHorizontal,
+  Music,
+  CalendarHeart,
   UploadCloud,
-  FileText,
-  Mic,
-  BookOpen
+  Settings,
+  LogOut,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
@@ -31,194 +28,232 @@ export const FloatingNavBar: React.FC<FloatingNavBarProps> = ({
   onTabChange,
   onOpenUpload,
   onOpenSettings,
-  onLogout
+  onLogout,
 }) => {
-  const [showAddMenu, setShowAddMenu] = useState(false);
+  const [isMoreOpen, setIsMoreOpen] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
 
-  const navItems = [
-    { id: 'home', label: 'Home', icon: Home },
-    { id: 'gallery', label: 'Gallery', icon: ImageIcon },
-    { id: 'letters', label: 'Letters', icon: Mail },
-    { id: 'notes', label: 'Notes', icon: StickyNote },
-    { id: 'music', label: 'Music', icon: Music },
-    { id: 'timeline', label: 'Story', icon: CalendarHeart },
-  ] as const;
+  const mainNavItems = [
+    { id: 'home' as const, label: 'Home', icon: Home },
+    { id: 'gallery' as const, label: 'Gallery', icon: ImageIcon },
+    { id: 'letters' as const, label: 'Letters', icon: Mail },
+    { id: 'notes' as const, label: 'Notes', icon: StickyNote },
+  ];
+
+  const isSubMenuTabActive = currentTab === 'music' || currentTab === 'timeline';
+
+  // Close popup on outside click or Escape key
+  useEffect(() => {
+    if (!isMoreOpen) return;
+
+    const handlePointerDown = (e: PointerEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setIsMoreOpen(false);
+      }
+    };
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMoreOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isMoreOpen]);
+
+  const handleSelectNav = (tab: NavTab) => {
+    setIsMoreOpen(false);
+    onTabChange(tab);
+  };
 
   return (
-    <>
-      {/* Quick Add Popover Backdrop */}
-      {showAddMenu && (
-        <div
-          onClick={() => setShowAddMenu(false)}
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs"
-        />
-      )}
-
-      {/* Floating Action Menu for Quick Add */}
+    <div
+      ref={containerRef}
+      className="fixed left-1/2 -translate-x-1/2 z-40"
+      style={{
+        bottom: 'max(14px, env(safe-area-inset-bottom, 14px))',
+      }}
+    >
+      {/* Floating Sub-menu Popup directly ABOVE the More button, right-aligned to bottom bar */}
       <AnimatePresence>
-        {showAddMenu && (
+        {isMoreOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 10, scale: 0.95 }}
+            role="menu"
+            aria-label="More navigation options"
+            initial={{ opacity: 0, y: 10, scale: 0.92 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.15 }}
-            className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-1 p-2.5 bg-[#131328] border border-pink-500/30 rounded-2xl shadow-2xl min-w-[240px] max-w-[90vw]"
+            exit={{ opacity: 0, y: 8, scale: 0.94 }}
+            transition={{ type: 'spring', stiffness: 420, damping: 30 }}
+            className="absolute bottom-[calc(100%+12px)] right-0 w-48 p-1.5 rounded-2xl liquid-glass-strong origin-bottom-right"
           >
-            <div className="px-3 py-1.5 text-[11px] font-bold text-pink-400 uppercase tracking-wider">
-              Tambah Kenangan ✨
-            </div>
-            
+            {/* Music */}
             <button
+              type="button"
+              role="menuitem"
+              onClick={() => handleSelectNav('music')}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                currentTab === 'music'
+                  ? 'bg-white/16 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]'
+                  : 'text-slate-200/90 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <Music
+                className={`w-4 h-4 shrink-0 ${
+                  currentTab === 'music' ? 'text-pink-300' : 'text-purple-300'
+                }`}
+              />
+              <span className="flex-1 text-left">Music</span>
+              {currentTab === 'music' && (
+                <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
+              )}
+            </button>
+
+            {/* Timeline */}
+            <button
+              type="button"
+              role="menuitem"
+              onClick={() => handleSelectNav('timeline')}
+              className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors cursor-pointer ${
+                currentTab === 'timeline'
+                  ? 'bg-white/16 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.24)]'
+                  : 'text-slate-200/90 hover:bg-white/10 hover:text-white'
+              }`}
+            >
+              <CalendarHeart
+                className={`w-4 h-4 shrink-0 ${
+                  currentTab === 'timeline' ? 'text-pink-300' : 'text-rose-300'
+                }`}
+              />
+              <span className="flex-1 text-left">Timeline</span>
+              {currentTab === 'timeline' && (
+                <span className="w-1.5 h-1.5 rounded-full bg-pink-400" />
+              )}
+            </button>
+
+            <div className="my-1 mx-2 h-px bg-white/12" />
+
+            {/* Upload */}
+            <button
+              type="button"
+              role="menuitem"
               onClick={() => {
-                setShowAddMenu(false);
+                setIsMoreOpen(false);
                 onOpenUpload('media');
               }}
-              className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white hover:bg-white/10 transition-colors text-left cursor-pointer"
+              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-200/90 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
-              <div className="p-1.5 rounded-lg bg-pink-500/20 text-pink-400">
-                <UploadCloud className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="font-medium text-xs sm:text-sm">Foto / Video</div>
-                <div className="text-[11px] text-slate-400">Vercel Blob Upload</div>
-              </div>
+              <UploadCloud className="w-4 h-4 shrink-0 text-pink-300" />
+              <span className="flex-1 text-left">Upload</span>
             </button>
 
+            {/* Settings */}
             <button
+              type="button"
+              role="menuitem"
               onClick={() => {
-                setShowAddMenu(false);
-                onOpenUpload('letter');
+                setIsMoreOpen(false);
+                onOpenSettings();
               }}
-              className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white hover:bg-white/10 transition-colors text-left cursor-pointer"
+              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-200/90 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
-              <div className="p-1.5 rounded-lg bg-rose-500/20 text-rose-400">
-                <Mail className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="font-medium text-xs sm:text-sm">Surat Cinta</div>
-                <div className="text-[11px] text-slate-400">Pesan romantis</div>
-              </div>
+              <Settings className="w-4 h-4 shrink-0 text-slate-300" />
+              <span className="flex-1 text-left">Settings</span>
             </button>
 
-            <button
-              onClick={() => {
-                setShowAddMenu(false);
-                onOpenUpload('note');
-              }}
-              className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white hover:bg-white/10 transition-colors text-left cursor-pointer"
-            >
-              <div className="p-1.5 rounded-lg bg-amber-500/20 text-amber-400">
-                <FileText className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="font-medium text-xs sm:text-sm">Sticky Note</div>
-                <div className="text-[11px] text-slate-400">Catatan kecil</div>
-              </div>
-            </button>
+            <div className="my-1 mx-2 h-px bg-white/12" />
 
+            {/* Logout */}
             <button
+              type="button"
+              role="menuitem"
               onClick={() => {
-                setShowAddMenu(false);
-                onOpenUpload('audio');
+                setIsMoreOpen(false);
+                onLogout();
               }}
-              className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white hover:bg-white/10 transition-colors text-left cursor-pointer"
+              className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-rose-300 hover:bg-rose-500/18 hover:text-rose-200 transition-colors cursor-pointer"
             >
-              <div className="p-1.5 rounded-lg bg-purple-500/20 text-purple-400">
-                <Mic className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="font-medium text-xs sm:text-sm">Audio / Lagu</div>
-                <div className="text-[11px] text-slate-400">Voice memo</div>
-              </div>
-            </button>
-
-            <button
-              onClick={() => {
-                setShowAddMenu(false);
-                onTabChange('timeline');
-              }}
-              className="flex items-center gap-3 px-3 py-2 rounded-xl text-sm text-white hover:bg-white/10 transition-colors text-left cursor-pointer"
-            >
-              <div className="p-1.5 rounded-lg bg-cyan-500/20 text-cyan-400">
-                <BookOpen className="w-4 h-4" />
-              </div>
-              <div>
-                <div className="font-medium text-xs sm:text-sm">Momen Story</div>
-                <div className="text-[11px] text-slate-400">Timeline cerita</div>
-              </div>
+              <LogOut className="w-4 h-4 shrink-0" />
+              <span className="flex-1 text-left">Logout</span>
             </button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Floating Bottom Navigation Bar */}
+      {/* Ultra-compact Centered Liquid Glass Dock (Strictly 5 Icons, Zero Scroll) */}
       <nav
         aria-label="Main Navigation"
-        className="fixed bottom-2.5 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[96vw] max-w-xl"
+        className="flex items-center justify-center gap-1 p-1.5 rounded-full liquid-glass-pill"
       >
-        <div className="flex items-center justify-between p-1.5 sm:p-2 rounded-full bg-[#131328]/95 backdrop-blur-md border border-slate-700/70 shadow-2xl">
-          {/* Scrollable Navigation Tabs Area for Mobile & Desktop */}
-          <div className="flex-1 flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar scroll-smooth whitespace-nowrap px-1 py-0.5">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = currentTab === item.id;
-              return (
-                <button
-                  key={item.id}
-                  onClick={() => onTabChange(item.id as NavTab)}
-                  className={`
-                    relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
-                    transition-all cursor-pointer shrink-0 min-h-[36px] select-none
-                    ${isActive
-                      ? 'bg-pink-500 text-white font-semibold shadow-sm'
-                      : 'text-slate-400 hover:text-white hover:bg-white/5'
-                    }
-                  `}
-                >
-                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
-                  <span className="text-[11px] sm:text-xs">{item.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Fixed Action Group (Add, Settings, Logout) */}
-          <div className="flex items-center gap-1 pl-1.5 border-l border-slate-700/70 shrink-0">
-            {/* Quick Create (+) Button */}
+        {mainNavItems.map((item) => {
+          const Icon = item.icon;
+          const isActive = currentTab === item.id;
+          return (
             <button
-              onClick={() => setShowAddMenu(!showAddMenu)}
-              className={`
-                w-8 h-8 rounded-full text-white cursor-pointer transition-colors flex items-center justify-center shrink-0
-                ${showAddMenu ? 'bg-rose-600' : 'bg-pink-500 hover:bg-pink-400'}
-              `}
-              title="Tambah Kenangan"
-              aria-label="Tambah Kenangan"
+              key={item.id}
+              type="button"
+              onClick={() => handleSelectNav(item.id)}
+              aria-label={item.label}
+              aria-current={isActive ? 'page' : undefined}
+              className={`group relative flex items-center justify-center w-11 h-11 rounded-full transition-colors cursor-pointer select-none ${
+                isActive ? 'text-white' : 'text-slate-300/80 hover:text-white'
+              }`}
             >
-              <Plus className="w-4 h-4" />
-            </button>
+              {isActive && (
+                <motion.span
+                  layoutId="liquidNavActivePill"
+                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                  className="absolute inset-0 rounded-full bg-white/18 border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_4px_14px_rgba(0,0,0,0.28)]"
+                />
+              )}
+              <Icon className="relative z-10 w-[19px] h-[19px]" strokeWidth={isActive ? 2.2 : 1.8} />
 
-            {/* Settings / Cloud Info */}
-            <button
-              onClick={onOpenSettings}
-              className="w-8 h-8 rounded-full text-slate-400 hover:text-white hover:bg-white/5 transition-colors flex items-center justify-center shrink-0"
-              title="Storage & Settings"
-              aria-label="Storage and Settings"
-            >
-              <Settings className="w-3.5 h-3.5" />
+              {/* Subtle Desktop Hover Tooltip */}
+              <span className="pointer-events-none hidden sm:block absolute -top-9 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-lg text-[10px] font-medium text-white/95 liquid-glass-strong opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                {item.label}
+              </span>
             </button>
+          );
+        })}
 
-            {/* Logout */}
-            <button
-              onClick={onLogout}
-              className="w-8 h-8 rounded-full text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors flex items-center justify-center shrink-0"
-              title="Kunci & Keluar"
-              aria-label="Logout"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
+        {/* 5th Item: More Button */}
+        <button
+          type="button"
+          onClick={() => setIsMoreOpen((prev) => !prev)}
+          aria-label="More"
+          aria-expanded={isMoreOpen}
+          aria-haspopup="menu"
+          className={`group relative flex items-center justify-center w-11 h-11 rounded-full transition-colors cursor-pointer select-none ${
+            isMoreOpen || isSubMenuTabActive ? 'text-white' : 'text-slate-300/80 hover:text-white'
+          }`}
+        >
+          {(isMoreOpen || isSubMenuTabActive) && (
+            <motion.span
+              layoutId={isSubMenuTabActive && !isMoreOpen ? 'liquidNavActivePill' : undefined}
+              transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+              className="absolute inset-0 rounded-full bg-white/18 border border-white/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.42),0_4px_14px_rgba(0,0,0,0.28)]"
+            />
+          )}
+          <MoreHorizontal
+            className="relative z-10 w-[20px] h-[20px]"
+            strokeWidth={isMoreOpen || isSubMenuTabActive ? 2.2 : 1.8}
+          />
+          {isSubMenuTabActive && !isMoreOpen && (
+            <span className="absolute top-2 right-2 z-20 w-1.5 h-1.5 rounded-full bg-pink-400 shadow-[0_0_6px_rgba(244,114,182,0.8)]" />
+          )}
+
+          {/* Subtle Desktop Hover Tooltip */}
+          {!isMoreOpen && (
+            <span className="pointer-events-none hidden sm:block absolute -top-9 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-lg text-[10px] font-medium text-white/95 liquid-glass-strong opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+              More
+            </span>
+          )}
+        </button>
       </nav>
-    </>
+    </div>
   );
 };

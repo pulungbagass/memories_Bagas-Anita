@@ -293,7 +293,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
             <select
               value={author}
               onChange={(e) => setAuthor(e.target.value as any)}
-              className="w-full px-3.5 py-2 rounded-xl glass-input text-sm bg-slate-900"
+              className="w-full px-3.5 py-2 rounded-xl liquid-glass-input text-sm"
             >
               <option value="Together">💑 Bagas & Anita (Together)</option>
               <option value="Bagas">👨 Bagas</option>
@@ -309,7 +309,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value as any)}
-              className="w-full px-3.5 py-2 rounded-xl glass-input text-sm bg-slate-900"
+              className="w-full px-3.5 py-2 rounded-xl liquid-glass-input text-sm"
             >
               <option value="Dates">☕ Dates & Coffee</option>
               <option value="Trips">✈️ Trips & Travels</option>
@@ -328,7 +328,7 @@ export const UploadModal: React.FC<UploadModalProps> = ({
               type="date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full px-3.5 py-2 rounded-xl glass-input text-sm bg-slate-900"
+              className="w-full px-3.5 py-2 rounded-xl liquid-glass-input text-sm"
             />
           </div>
 

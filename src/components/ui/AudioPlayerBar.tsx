@@ -264,7 +264,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = () => {
           {/* Main Floating Glass Widget */}
           {isMinimized ? (
             /* Minimized Dynamic Floating Pill */
-            <div className="flex items-center gap-2 px-3 py-2 rounded-full bg-[#131326]/90 backdrop-blur-md border border-purple-500/40 shadow-xl text-xs text-white max-w-xs transition-all hover:border-purple-400/60">
+            <div className="flex items-center gap-2 px-3 py-2 rounded-full liquid-glass-pill text-xs text-white max-w-xs transition-all hover:border-white/30">
               <div className="cursor-grab active:cursor-grabbing text-slate-400 hover:text-slate-200">
                 <GripVertical className="w-3.5 h-3.5" />
               </div>
@@ -329,7 +329,7 @@ export const AudioPlayerBar: React.FC<AudioPlayerBarProps> = () => {
             </div>
           ) : (
             /* Expanded Full Controller Floating Card */
-            <div className="w-72 sm:w-80 rounded-2xl bg-[#131326]/95 backdrop-blur-md border border-purple-500/40 p-3.5 shadow-2xl space-y-2.5 text-white">
+            <div className="w-72 sm:w-80 rounded-3xl liquid-glass-strong p-3.5 space-y-2.5 text-white">
               {/* Card Header with Drag Handle & Corner Dock Buttons */}
               <div className="flex items-center justify-between pb-1.5 border-b border-white/10 text-xs">
                 <div className="flex items-center gap-1.5 cursor-grab active:cursor-grabbing text-slate-300 font-medium">

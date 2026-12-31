@@ -47,7 +47,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="space-y-6 pb-28 pt-2 max-w-5xl mx-auto px-4 sm:px-6">
       {/* Header Banner */}
-      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-slate-800 pb-5 gap-4">
+      <header className="flex flex-col sm:flex-row justify-between items-start sm:items-end border-b border-white/12 pb-5 gap-4">
         <div>
           <p className="text-[11px] uppercase tracking-[0.25em] text-pink-400 font-semibold mb-1">
             Our Digital Sanctuary
@@ -88,7 +88,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
       {/* Featured Audio Melody Banner */}
       {featuredAudio && (
-        <div className="bg-[#14142b] border border-pink-500/20 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-md">
+        <div className="liquid-glass rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-pink-500/20 border border-pink-500/30 flex items-center justify-center text-pink-400 shrink-0">
               <Music className="w-5 h-5" />
@@ -117,7 +117,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         <button
           onClick={() => onNavigate('gallery')}
-          className="p-4 rounded-2xl bg-[#131328] border border-slate-800 hover:border-pink-500/40 transition-colors text-left group"
+          className="p-4 rounded-2xl liquid-glass liquid-glass-hover text-left group cursor-pointer"
         >
           <div className="p-2 w-fit rounded-xl bg-pink-500/15 text-pink-400 mb-3">
             <ImageIcon className="w-5 h-5" />
@@ -128,7 +128,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <button
           onClick={() => onNavigate('letters')}
-          className="p-4 rounded-2xl bg-[#131328] border border-slate-800 hover:border-rose-500/40 transition-colors text-left group"
+          className="p-4 rounded-2xl liquid-glass liquid-glass-hover text-left group cursor-pointer"
         >
           <div className="p-2 w-fit rounded-xl bg-rose-500/15 text-rose-400 mb-3">
             <Mail className="w-5 h-5" />
@@ -139,7 +139,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <button
           onClick={() => onNavigate('notes')}
-          className="p-4 rounded-2xl bg-[#131328] border border-slate-800 hover:border-amber-500/40 transition-colors text-left group"
+          className="p-4 rounded-2xl liquid-glass liquid-glass-hover text-left group cursor-pointer"
         >
           <div className="p-2 w-fit rounded-xl bg-amber-500/15 text-amber-400 mb-3">
             <StickyNoteIcon className="w-5 h-5" />
@@ -150,7 +150,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <button
           onClick={() => onNavigate('timeline')}
-          className="p-4 rounded-2xl bg-[#131328] border border-slate-800 hover:border-purple-500/40 transition-colors text-left group"
+          className="p-4 rounded-2xl liquid-glass liquid-glass-hover text-left group cursor-pointer"
         >
           <div className="p-2 w-fit rounded-xl bg-purple-500/15 text-purple-400 mb-3">
             <CalendarHeart className="w-5 h-5" />
@@ -163,9 +163,9 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* Two Column Layout: Recent Letter & Pinned Notes */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         {/* Recent Love Letter Card */}
-        <GlassCard className="p-5 border-slate-800 flex flex-col justify-between">
+        <GlassCard className="p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
+            <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
               <div className="flex items-center gap-2">
                 <span className="text-lg">💌</span>
                 <span className="text-xs font-semibold text-rose-400 uppercase tracking-wider">
@@ -183,7 +183,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {recentLetter ? (
               <div
                 onClick={() => onSelectLetter(recentLetter)}
-                className="p-4 rounded-xl bg-[#181832] border border-slate-700/60 cursor-pointer hover:border-pink-500/30 transition-colors"
+                className="p-4 rounded-xl bg-white/[0.045] border border-white/12 cursor-pointer hover:bg-white/[0.08] hover:border-white/22 transition-colors"
               >
                 <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
                   <span className="font-semibold text-pink-300">From: {recentLetter.sender}</span>
@@ -205,9 +205,9 @@ export const HomePage: React.FC<HomePageProps> = ({
         </GlassCard>
 
         {/* Pinned Sticky Notes Card */}
-        <GlassCard className="p-5 border-slate-800 flex flex-col justify-between">
+        <GlassCard className="p-5 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
+            <div className="flex items-center justify-between pb-3 border-b border-white/10 mb-3">
               <div className="flex items-center gap-2">
                 <span className="text-lg">📌</span>
                 <span className="text-xs font-semibold text-amber-400 uppercase tracking-wider">
@@ -227,7 +227,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {pinnedNotes.map((note) => (
                   <div
                     key={note.id}
-                    className="p-3 rounded-xl bg-[#181832] border border-slate-700/60 flex items-start justify-between gap-3"
+                    className="p-3 rounded-xl bg-white/[0.045] border border-white/12 flex items-start justify-between gap-3"
                   >
                     <div className="flex items-start gap-2.5">
                       <span className="text-base">{note.emoji || '✨'}</span>
@@ -270,7 +270,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div
                 key={photo.id}
                 onClick={() => onSelectMedia(photo)}
-                className="group relative rounded-xl overflow-hidden bg-[#181832] border border-slate-800 cursor-pointer aspect-square"
+                className="group relative rounded-xl overflow-hidden liquid-glass cursor-pointer aspect-square"
               >
                 <img
                   src={photo.url}

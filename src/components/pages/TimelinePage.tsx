@@ -255,7 +255,7 @@ export const TimelinePage: React.FC<TimelinePageProps> = ({
   return (
     <div className="space-y-6 pb-28 pt-2 max-w-3xl mx-auto px-4 sm:px-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/12 pb-4">
         <div>
           <div className="flex items-center gap-1.5 text-pink-400 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -298,8 +298,8 @@ export const TimelinePage: React.FC<TimelinePageProps> = ({
                 onClick={() => setSelectedTypeFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5 ${
                   selectedTypeFilter === tab.id
-                    ? 'bg-pink-500 text-white font-semibold shadow-sm'
-                    : 'bg-[#14142b] text-slate-300 hover:text-white border border-slate-800'
+                    ? 'liquid-glass-btn-primary font-semibold'
+                    : 'liquid-glass-btn text-slate-200/85 hover:text-white'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -315,7 +315,7 @@ export const TimelinePage: React.FC<TimelinePageProps> = ({
           {/* Sort Order Toggle */}
           <button
             onClick={() => setSortOrder(prev => prev === 'desc' ? 'asc' : 'desc')}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#14142b] border border-slate-800 text-slate-300 hover:text-white text-xs transition-colors cursor-pointer shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full liquid-glass-btn text-slate-200 hover:text-white text-xs transition-colors cursor-pointer"
             title="Klik untuk mengubah urutan waktu"
           >
             <ArrowUpDown className="w-3.5 h-3.5 text-pink-400" />
@@ -331,7 +331,7 @@ export const TimelinePage: React.FC<TimelinePageProps> = ({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari cerita, judul, pesan, lokasi, atau penulis kenangan..."
-            className="w-full pl-9 pr-4 py-2 bg-[#131328] border border-slate-800 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-pink-500/50"
+            className="w-full pl-9 pr-4 py-2 liquid-glass-input rounded-xl text-xs text-white placeholder-slate-400"
           />
           {searchQuery && (
             <button
@@ -346,7 +346,7 @@ export const TimelinePage: React.FC<TimelinePageProps> = ({
 
       {/* Story Timeline Items */}
       {filteredStories.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl bg-[#131328] border border-dashed border-slate-800 p-6 space-y-3">
+        <div className="py-16 text-center rounded-2xl liquid-glass border-dashed border-white/18 p-6 space-y-3">
           <div className="w-12 h-12 rounded-xl bg-pink-500/10 border border-pink-500/20 text-pink-400 flex items-center justify-center mx-auto text-2xl">
             ✨
           </div>
@@ -397,7 +397,8 @@ export const TimelinePage: React.FC<TimelinePageProps> = ({
                 {/* Story Card */}
                 <GlassCard 
                   onClick={() => setSelectedStory(item)}
-                  className="p-4 sm:p-5 border-slate-800 hover:border-pink-500/40 transition-all cursor-pointer bg-[#131328] group-hover:bg-[#161630]"
+                  hoverEffect
+                  className="p-4 sm:p-5 cursor-pointer"
                 >
                   <div className="flex flex-col gap-3">
                     {/* Top Row: Badge, Emoji & High-Precision Timestamp */}

@@ -18,7 +18,7 @@ export const WelcomePage: React.FC<WelcomePageProps> = ({
   partner2Name = 'Anita'
 }) => {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 md:p-10 bg-[#0b0b18]">
+    <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 md:p-10">
       <div className="w-full max-w-2xl space-y-5 sm:space-y-6 my-auto">
         {/* 1. Header & Greeting */}
         <WelcomeHeader

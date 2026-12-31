@@ -400,11 +400,40 @@ class StorageManager {
     try {
       if (value) {
         localStorage.setItem(this.getStorageKey("session"), "true");
+        this.updateLastActivity();
       } else {
         localStorage.removeItem(this.getStorageKey("session"));
+        this.clearLastActivity();
       }
     } catch (e) {
       console.error("Failed to update session", e);
+    }
+  }
+
+  getLastActivity(): number | null {
+    try {
+      const raw = localStorage.getItem("lastActivityTimestamp");
+      if (!raw) return null;
+      const parsed = Number(raw);
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  updateLastActivity(timestamp: number = Date.now()): void {
+    try {
+      localStorage.setItem("lastActivityTimestamp", String(timestamp));
+    } catch (e) {
+      console.error("Failed to persist lastActivityTimestamp", e);
+    }
+  }
+
+  clearLastActivity(): void {
+    try {
+      localStorage.removeItem("lastActivityTimestamp");
+    } catch (e) {
+      console.error("Failed to clear lastActivityTimestamp", e);
     }
   }
 }

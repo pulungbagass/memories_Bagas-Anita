@@ -22,7 +22,7 @@ export const WelcomeHeader: React.FC<WelcomeHeaderProps> = ({
         initial={{ scale: 0.8, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ duration: 0.5 }}
-        className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/10 backdrop-blur-xl border border-pink-500/30 shadow-lg shadow-pink-900/30"
+        className="inline-flex items-center gap-3 px-5 py-2 rounded-full liquid-glass-pill"
       >
         <span className="text-sm font-semibold text-pink-200">👨‍💼 {partner1Name}</span>
         <Heart className="w-4 h-4 text-pink-400 fill-pink-400 animate-pulse" />

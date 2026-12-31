@@ -286,7 +286,7 @@ export const AudioModal: React.FC<AudioModalProps> = ({
         </div>
 
         {/* Link Input Section */}
-        <div className="space-y-2 p-3.5 rounded-xl bg-[#14142b] border border-purple-500/30">
+        <div className="space-y-2 p-3.5 rounded-2xl liquid-glass border-purple-400/25">
           <div className="flex items-center justify-between">
             <label className="block text-xs font-semibold text-purple-300 uppercase tracking-wider">
               Link Lagu / Platform Audio *
@@ -377,7 +377,7 @@ export const AudioModal: React.FC<AudioModalProps> = ({
           <select
             value={author}
             onChange={(e) => setAuthor(e.target.value as AuthorType)}
-            className="w-full px-3 py-2 rounded-xl glass-input text-xs sm:text-sm bg-slate-900 text-white"
+            className="w-full px-3 py-2 rounded-xl liquid-glass-input text-xs sm:text-sm text-white"
           >
             <option value="Together">🤍 Bagas & Anita (Bersama)</option>
             <option value="Bagas">👨 Bagas</option>

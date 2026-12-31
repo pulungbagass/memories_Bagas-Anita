@@ -39,11 +39,11 @@ export const NotesPage: React.FC<NotesPageProps> = ({
   const unpinnedNotes = filteredNotes.filter((n) => !n.isPinned);
 
   const colorStyles: Record<string, { bg: string; border: string; badge: string }> = {
-    pink: { bg: 'bg-[#201322]', border: 'border-pink-500/40', badge: 'bg-pink-500/20 text-pink-300' },
-    purple: { bg: 'bg-[#1a142e]', border: 'border-purple-500/40', badge: 'bg-purple-500/20 text-purple-300' },
-    yellow: { bg: 'bg-[#221c12]', border: 'border-amber-500/40', badge: 'bg-amber-500/20 text-amber-300' },
-    blue: { bg: 'bg-[#121b2d]', border: 'border-sky-500/40', badge: 'bg-sky-500/20 text-sky-300' },
-    green: { bg: 'bg-[#11241c]', border: 'border-emerald-500/40', badge: 'bg-emerald-500/20 text-emerald-300' },
+    pink: { bg: 'bg-pink-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-pink-400/28', badge: 'bg-pink-500/20 text-pink-200 border border-pink-400/25' },
+    purple: { bg: 'bg-purple-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-purple-400/28', badge: 'bg-purple-500/20 text-purple-200 border border-purple-400/25' },
+    yellow: { bg: 'bg-amber-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-amber-400/28', badge: 'bg-amber-500/20 text-amber-200 border border-amber-400/25' },
+    blue: { bg: 'bg-sky-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-sky-400/28', badge: 'bg-sky-500/20 text-sky-200 border border-sky-400/25' },
+    green: { bg: 'bg-emerald-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-emerald-400/28', badge: 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/25' },
   };
 
   const renderNoteCard = (note: StickyNote) => {
@@ -106,7 +106,7 @@ export const NotesPage: React.FC<NotesPageProps> = ({
   return (
     <div className="space-y-5 pb-28 pt-2 max-w-5xl mx-auto px-4 sm:px-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/12 pb-4">
         <div>
           <div className="flex items-center gap-1.5 text-amber-400 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -135,8 +135,8 @@ export const NotesPage: React.FC<NotesPageProps> = ({
             onClick={() => setFilterAuthor(author)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
               filterAuthor === author
-                ? 'bg-amber-500 text-black font-semibold'
-                : 'bg-[#14142b] text-slate-300 hover:text-white border border-slate-800'
+                ? 'bg-amber-400/30 backdrop-blur-xl text-amber-100 border border-amber-300/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.3)] font-semibold'
+                : 'liquid-glass-btn text-slate-200/85 hover:text-white'
             }`}
           >
             {author === 'All' ? '✨ All Notes' : author === 'Bagas' ? '🤍 By Bagas' : '🌷 By Anita'}
@@ -165,7 +165,7 @@ export const NotesPage: React.FC<NotesPageProps> = ({
         )}
 
         {filteredNotes.length === 0 ? (
-          <div className="py-16 text-center rounded-2xl bg-[#131328] border border-dashed border-slate-800 p-6">
+          <div className="py-16 text-center rounded-2xl liquid-glass border-dashed border-white/18 p-6">
             <div className="text-3xl mb-2">📝</div>
             <h3 className="text-base font-semibold text-white">No sticky notes yet</h3>
             <p className="text-xs text-slate-400 mt-1">Leave a cute note or reminder for each other!</p>

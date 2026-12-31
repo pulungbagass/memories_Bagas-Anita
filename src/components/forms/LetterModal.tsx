@@ -101,7 +101,7 @@ export const LetterModal: React.FC<LetterModalProps> = ({
                 setSender(newSender);
                 setRecipient(newSender === 'Bagas' ? 'Anita' : 'Bagas');
               }}
-              className="w-full px-3 py-2 rounded-xl glass-input text-sm bg-slate-900"
+              className="w-full px-3 py-2 rounded-xl liquid-glass-input text-sm"
             >
               <option value="Bagas">👨‍💼 Bagas</option>
               <option value="Anita">🌷 Anita</option>
@@ -116,7 +116,7 @@ export const LetterModal: React.FC<LetterModalProps> = ({
               type="text"
               readOnly
               value={recipient === 'Anita' ? '🌷 Anita' : '👨‍💼 Bagas'}
-              className="w-full px-3 py-2 rounded-xl glass-input text-sm bg-slate-900/60 opacity-90 cursor-not-allowed"
+              className="w-full px-3 py-2 rounded-xl liquid-glass-input text-sm opacity-90 cursor-not-allowed"
             />
           </div>
         </div>

@@ -40,7 +40,7 @@ export const LettersPage: React.FC<LettersPageProps> = ({
   return (
     <div className="space-y-5 pb-28 pt-2 max-w-5xl mx-auto px-4 sm:px-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/12 pb-4">
         <div>
           <div className="flex items-center gap-1.5 text-rose-400 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -69,8 +69,8 @@ export const LettersPage: React.FC<LettersPageProps> = ({
             onClick={() => setFilterSender(sender)}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
               filterSender === sender
-                ? 'bg-rose-500 text-white font-semibold'
-                : 'bg-[#14142b] text-slate-300 hover:text-white border border-slate-800'
+                ? 'liquid-glass-btn-primary font-semibold'
+                : 'liquid-glass-btn text-slate-200/85 hover:text-white'
             }`}
           >
             {sender === 'All' ? '✨ All Letters' : sender === 'Bagas' ? '🤍 From Bagas' : '🌷 From Anita'}
@@ -80,7 +80,7 @@ export const LettersPage: React.FC<LettersPageProps> = ({
 
       {/* Letters List */}
       {filteredLetters.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl bg-[#131328] border border-dashed border-slate-800 p-6">
+        <div className="py-16 text-center rounded-2xl liquid-glass border-dashed border-white/18 p-6">
           <div className="text-3xl mb-2">💌</div>
           <h3 className="text-base font-semibold text-white">No letters found</h3>
           <p className="text-xs text-slate-400 mt-1">Write a letter to express your heartfelt love!</p>
@@ -91,7 +91,7 @@ export const LettersPage: React.FC<LettersPageProps> = ({
             <GlassCard
               key={letter.id}
               hoverEffect
-              className="p-5 border-slate-800 flex flex-col justify-between group cursor-pointer"
+              className="p-5 flex flex-col justify-between group cursor-pointer"
               onClick={() => setReadingLetter(letter)}
             >
               <div>
@@ -159,7 +159,7 @@ export const LettersPage: React.FC<LettersPageProps> = ({
               <span className="font-sans font-mono">{readingLetter.date}</span>
             </div>
 
-            <div className="p-5 rounded-2xl bg-[#181832] border border-pink-500/20 text-slate-100 whitespace-pre-wrap text-sm sm:text-base leading-relaxed font-light">
+            <div className="p-5 rounded-2xl bg-white/[0.05] border border-pink-400/20 text-slate-100 whitespace-pre-wrap text-sm sm:text-base leading-relaxed font-light">
               {readingLetter.content}
             </div>
 

@@ -29,9 +29,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6 bg-[#0b0b18]">
+    <div className="min-h-screen flex items-center justify-center p-4 sm:p-6">
       <div className="w-full max-w-sm">
-        <GlassCard className="p-6 sm:p-8 border-slate-800 text-center rounded-2xl">
+        <GlassCard className="p-6 sm:p-8 text-center rounded-3xl liquid-glass-strong">
           {/* Header Icon */}
           <div className="flex justify-center mb-4">
             <div className="p-3 rounded-2xl bg-pink-500/15 border border-pink-500/30 text-pink-400">

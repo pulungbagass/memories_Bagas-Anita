@@ -19,22 +19,20 @@ export const GlassButton: React.FC<GlassButtonProps> = ({
   ...props
 }) => {
   const sizeClasses = {
-    sm: 'px-3 py-1.5 text-xs rounded-xl gap-1.5 min-h-[36px]',
-    md: 'px-4 py-2 text-sm rounded-xl gap-2 min-h-[40px]',
-    lg: 'px-6 py-2.5 text-base rounded-xl gap-2.5 font-medium min-h-[44px]',
+    sm: 'px-3.5 py-1.5 text-xs rounded-full gap-1.5 min-h-[36px]',
+    md: 'px-4 py-2 text-sm rounded-full gap-2 min-h-[40px]',
+    lg: 'px-6 py-2.5 text-sm sm:text-base rounded-full gap-2.5 font-medium min-h-[44px]',
   };
 
   const variantClasses = {
-    primary:
-      'bg-gradient-to-r from-pink-500 to-rose-500 text-white shadow-md shadow-pink-900/30 border border-pink-400/30 hover:brightness-110 active:scale-[0.98]',
-    secondary:
-      'bg-[#1e1e38] text-white border border-white/10 hover:bg-[#28284c] hover:border-white/20 active:scale-[0.98]',
+    primary: 'liquid-glass-btn-primary',
+    secondary: 'liquid-glass-btn',
     ghost:
-      'bg-transparent text-slate-300 hover:text-white hover:bg-white/5 active:scale-[0.98]',
+      'bg-transparent text-slate-300 hover:text-white hover:bg-white/10 active:scale-[0.97]',
     danger:
-      'bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25 hover:text-rose-200 active:scale-[0.98]',
+      'bg-rose-500/20 backdrop-blur-xl text-rose-200 border border-rose-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-rose-500/30 active:scale-[0.97]',
     amber:
-      'bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 hover:text-amber-200 active:scale-[0.98]',
+      'bg-amber-500/20 backdrop-blur-xl text-amber-200 border border-amber-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-amber-500/30 active:scale-[0.97]',
   };
 
   return (

@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { FloatingNavBar, NavTab } from './components/ui/FloatingNavBar';
 import { AudioPlayerBar } from './components/ui/AudioPlayerBar';
 import { SettingsModal } from './components/ui/SettingsModal';
+import { GlobalBackground } from './components/ui/GlobalBackground';
 import { UploadModal } from './components/forms/UploadModal';
 import { LetterModal } from './components/forms/LetterModal';
 import { NoteModal } from './components/forms/NoteModal';
@@ -19,13 +20,49 @@ import { TimelinePage } from './components/pages/TimelinePage';
 
 import { memoryStorage } from './lib/storage';
 import { GalleryItem, LoveLetter, StickyNote, AudioMemory, TimelineMilestone } from './types';
-import { AudioProvider } from './context/AudioContext';
+import { AudioProvider, useAudio } from './context/AudioContext';
+
+// 3 hours inactivity auto-logout threshold
+const IDLE_TIMEOUT_MS = 3 * 60 * 60 * 1000;
+const IDLE_CHECK_INTERVAL_MS = 30 * 1000; // Check every 30 seconds
+const ACTIVITY_THROTTLE_MS = 10 * 1000; // Persist activity at most once every 10 seconds
+
+/**
+ * Helper bridge mounted inside AudioProvider so logout can immediately stop active playback.
+ */
+const AudioLogoutBridge: React.FC<{ stopSignal: number }> = ({ stopSignal }) => {
+  const { pause } = useAudio();
+  const prevSignalRef = useRef(stopSignal);
+
+  useEffect(() => {
+    if (stopSignal !== prevSignalRef.current) {
+      prevSignalRef.current = stopSignal;
+      pause();
+    }
+  }, [stopSignal, pause]);
+
+  return null;
+};
 
 export default function App() {
-  // Session & Navigation
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => memoryStorage.isAuthenticated());
+  // Check initial auth state against 3-hour idle timeout before rendering
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    const authed = memoryStorage.isAuthenticated();
+    if (!authed) return false;
+    const last = memoryStorage.getLastActivity();
+    if (last !== null && Date.now() - last >= IDLE_TIMEOUT_MS) {
+      memoryStorage.setAuthenticated(false);
+      return false;
+    }
+    if (last === null) {
+      memoryStorage.updateLastActivity();
+    }
+    return true;
+  });
+
   const [showWelcome, setShowWelcome] = useState<boolean>(false);
   const [currentTab, setCurrentTab] = useState<NavTab>('home');
+  const [audioStopSignal, setAudioStopSignal] = useState<number>(0);
 
   // Memories Data State
   const [gallery, setGallery] = useState<GalleryItem[]>(() => memoryStorage.getGallery());
@@ -33,10 +70,6 @@ export default function App() {
   const [notes, setNotes] = useState<StickyNote[]>(() => memoryStorage.getNotes());
   const [audios, setAudios] = useState<AudioMemory[]>(() => memoryStorage.getAudios());
   const [milestones, setMilestones] = useState<TimelineMilestone[]>(() => memoryStorage.getMilestones());
-
-  // Audio Playback
-  const [currentTrackIndex, setCurrentTrackIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
 
   // Form Modals
   const [isUploadOpen, setIsUploadOpen] = useState(false);
@@ -46,6 +79,96 @@ export default function App() {
   const [editNote, setEditNote] = useState<StickyNote | null>(null);
   const [isAudioModalOpen, setIsAudioModalOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+
+  const lastWriteRef = useRef<number>(0);
+
+  // Auth Handlers
+  const handleLogout = useCallback(() => {
+    memoryStorage.setAuthenticated(false);
+    setIsAuthenticated(false);
+    setShowWelcome(false);
+    setCurrentTab('home');
+    setIsUploadOpen(false);
+    setIsLetterModalOpen(false);
+    setIsNoteModalOpen(false);
+    setIsAudioModalOpen(false);
+    setIsSettingsOpen(false);
+    setAudioStopSignal((prev) => prev + 1);
+  }, []);
+
+  const handleLoginSuccess = useCallback(() => {
+    memoryStorage.setAuthenticated(true); // Sets session + resets lastActivityTimestamp
+    lastWriteRef.current = Date.now();
+    setIsAuthenticated(true);
+    setShowWelcome(true);
+  }, []);
+
+  // 3-Hour Inactivity Auto-Logout Watcher
+  useEffect(() => {
+    if (!isAuthenticated) return;
+
+    const checkIdleExpired = () => {
+      const lastActivity = memoryStorage.getLastActivity();
+      if (lastActivity === null) {
+        memoryStorage.updateLastActivity();
+        return false;
+      }
+      if (Date.now() - lastActivity >= IDLE_TIMEOUT_MS) {
+        handleLogout();
+        return true;
+      }
+      return false;
+    };
+
+    // Check immediately on mount / auth transition
+    if (checkIdleExpired()) return;
+
+    const recordActivity = () => {
+      const now = Date.now();
+      // If user returns after 3 hours and clicks/moves, log them out instead of refreshing timestamp
+      const lastActivity = memoryStorage.getLastActivity();
+      if (lastActivity !== null && now - lastActivity >= IDLE_TIMEOUT_MS) {
+        handleLogout();
+        return;
+      }
+      if (now - lastWriteRef.current >= ACTIVITY_THROTTLE_MS) {
+        lastWriteRef.current = now;
+        memoryStorage.updateLastActivity(now);
+      }
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        checkIdleExpired();
+      }
+    };
+
+    const events: (keyof WindowEventMap)[] = [
+      'mousedown',
+      'mousemove',
+      'keydown',
+      'scroll',
+      'touchstart',
+      'click',
+    ];
+
+    events.forEach((evt) => {
+      window.addEventListener(evt, recordActivity, { passive: true });
+    });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('focus', checkIdleExpired);
+
+    const intervalId = window.setInterval(checkIdleExpired, IDLE_CHECK_INTERVAL_MS);
+
+    return () => {
+      events.forEach((evt) => {
+        window.removeEventListener(evt, recordActivity);
+      });
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('focus', checkIdleExpired);
+      window.clearInterval(intervalId);
+    };
+  }, [isAuthenticated, handleLogout]);
 
   // Initial sync from Vercel Postgres / Database upon startup
   useEffect(() => {
@@ -73,23 +196,9 @@ export default function App() {
     setMilestones(data.milestones || memoryStorage.getMilestones());
   };
 
-  // Auth Handlers
-  const handleLoginSuccess = () => {
-    memoryStorage.setAuthenticated(true);
-    setIsAuthenticated(true);
-    setShowWelcome(true);
-  };
-
-  const handleLogout = () => {
-    memoryStorage.setAuthenticated(false);
-    setIsAuthenticated(false);
-    setShowWelcome(false);
-    setIsPlaying(false);
-  };
-
   // CRUD Handlers - Gallery
   const handleAddMedia = (newItem: GalleryItem) => {
-    setGallery((prev) => [newItem, ...prev.filter(g => g.id !== newItem.id)]);
+    setGallery((prev) => [newItem, ...prev.filter((g) => g.id !== newItem.id)]);
     memoryStorage.addGalleryItemAsync(newItem);
   };
 
@@ -112,7 +221,7 @@ export default function App() {
       setLetters((prev) => prev.map((l) => (l.id === letter.id ? letter : l)));
       memoryStorage.updateLetterAsync(letter);
     } else {
-      setLetters((prev) => [letter, ...prev.filter(l => l.id !== letter.id)]);
+      setLetters((prev) => [letter, ...prev.filter((l) => l.id !== letter.id)]);
       memoryStorage.addLetterAsync(letter);
     }
     setEditLetter(null);
@@ -129,7 +238,7 @@ export default function App() {
       setNotes((prev) => prev.map((n) => (n.id === note.id ? note : n)));
       memoryStorage.updateNoteAsync(note);
     } else {
-      setNotes((prev) => [note, ...prev.filter(n => n.id !== note.id)]);
+      setNotes((prev) => [note, ...prev.filter((n) => n.id !== note.id)]);
       memoryStorage.addNoteAsync(note);
     }
     setEditNote(null);
@@ -150,29 +259,13 @@ export default function App() {
 
   // CRUD Handlers - Audios
   const handleAddAudio = (newAudio: AudioMemory) => {
-    setAudios((prev) => [newAudio, ...prev.filter(a => a.id !== newAudio.id)]);
+    setAudios((prev) => [newAudio, ...prev.filter((a) => a.id !== newAudio.id)]);
     memoryStorage.addAudioAsync(newAudio);
   };
 
   const handleDeleteAudio = (id: string) => {
     setAudios((prev) => prev.filter((a) => a.id !== id));
     memoryStorage.deleteAudioAsync(id);
-  };
-
-  // CRUD Handlers - Milestones / Story
-  const handleAddMilestone = (newMilestone: TimelineMilestone) => {
-    setMilestones((prev) => [newMilestone, ...prev.filter(m => m.id !== newMilestone.id)]);
-    memoryStorage.addMilestoneAsync(newMilestone);
-  };
-
-  const handleEditMilestone = (updatedMilestone: TimelineMilestone) => {
-    setMilestones((prev) => prev.map((m) => (m.id === updatedMilestone.id ? updatedMilestone : m)));
-    memoryStorage.updateMilestoneAsync(updatedMilestone);
-  };
-
-  const handleDeleteMilestone = (id: string) => {
-    setMilestones((prev) => prev.filter((m) => m.id !== id));
-    memoryStorage.deleteMilestoneAsync(id);
   };
 
   // Generic Open Creator
@@ -194,34 +287,32 @@ export default function App() {
 
   return (
     <AudioProvider tracks={audios}>
-      <div className="relative min-h-screen bg-[#0b0b18] text-white font-sans selection:bg-pink-500/30 selection:text-pink-200 overflow-x-hidden">
-        {/* 1. Top-Right Audio Player Bar (when logged in) */}
-        {isAuthenticated && !showWelcome && (
-          <AudioPlayerBar />
-        )}
+      <AudioLogoutBridge stopSignal={audioStopSignal} />
+      <div className="relative min-h-screen text-white font-sans selection:bg-pink-500/30 selection:text-pink-200 overflow-x-hidden">
+        {/* 0. Single Shared Interactive Dark Ambient Background */}
+        <GlobalBackground />
+
+        {/* 1. Floating Audio Player Bar (when logged in) */}
+        {isAuthenticated && !showWelcome && <AudioPlayerBar />}
 
         {/* 2. Main Views & Route Transitions */}
-        <main className="relative z-10">
+        <main className="relative z-10 min-h-screen">
           {!isAuthenticated ? (
-            /* Isolated Dedicated Login Page */
             <LoginPage onLoginSuccess={handleLoginSuccess} />
           ) : showWelcome ? (
-            /* Dedicated Modular Welcome Page */
             <WelcomePage
               onContinue={() => setShowWelcome(false)}
-              // startDate="2022-04-16" // (Uncomment nanti saat sudah jadian: YYYY-MM-DD)
               partner1Name="Bagas"
               partner2Name="Anita"
             />
           ) : (
-            /* Dashboard Layout with floating nav */
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentTab}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.2 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               >
                 {currentTab === 'home' && (
                   <HomePage
@@ -302,7 +393,7 @@ export default function App() {
           )}
         </main>
 
-        {/* 3. Floating Glassmorphism Navigation Bar */}
+        {/* 3. Ultra-Compact Apple Liquid Glass Floating Bottom Navbar */}
         {isAuthenticated && !showWelcome && (
           <FloatingNavBar
             currentTab={currentTab}

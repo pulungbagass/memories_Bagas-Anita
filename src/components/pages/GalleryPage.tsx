@@ -56,7 +56,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
   return (
     <div className="space-y-5 pb-28 pt-2 max-w-6xl mx-auto px-4 sm:px-6">
       {/* Header & Upload CTA */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/12 pb-4">
         <div>
           <div className="flex items-center gap-1.5 text-pink-400 text-xs font-semibold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -88,8 +88,8 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
               className={`
                 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer
                 ${isActive 
-                  ? 'bg-pink-500 text-white font-semibold' 
-                  : 'bg-[#14142b] text-slate-300 hover:text-white hover:bg-[#1f1f3d] border border-slate-800'}
+                  ? 'liquid-glass-btn-primary font-semibold' 
+                  : 'liquid-glass-btn text-slate-200/85 hover:text-white'}
               `}
             >
               {tab.label}
@@ -100,7 +100,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
 
       {/* Masonry / Grid of Moments */}
       {filteredItems.length === 0 ? (
-        <div className="py-16 text-center rounded-2xl bg-[#131328] border border-dashed border-slate-800 p-6">
+        <div className="py-16 text-center rounded-2xl liquid-glass border-dashed border-white/18 p-6">
           <div className="text-3xl mb-2">📸</div>
           <h3 className="text-base font-semibold text-white">No memories found in this filter</h3>
           <p className="text-xs text-slate-400 mt-1">Upload a photo or video to add to this category!</p>
@@ -110,7 +110,7 @@ export const GalleryPage: React.FC<GalleryPageProps> = ({
           {filteredItems.map((item) => (
             <div
               key={item.id}
-              className="break-inside-avoid rounded-2xl overflow-hidden bg-[#131328] border border-slate-800/80 shadow-md group relative"
+              className="break-inside-avoid rounded-2xl overflow-hidden liquid-glass group relative"
             >
               {/* Media Thumbnail */}
               <div 

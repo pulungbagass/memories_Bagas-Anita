@@ -19,11 +19,10 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   return (
     <div
       className={`
-        relative rounded-2xl 
-        bg-[#131328]
-        ${bordered ? 'border border-white/10 shadow-lg shadow-black/30' : ''}
-        ${hoverEffect ? 'transition-all duration-200 hover:bg-[#181832] hover:border-pink-500/30' : ''}
-        ${glow ? 'border-pink-500/40 shadow-md shadow-pink-500/10' : ''}
+        relative rounded-2xl liquid-glass
+        ${bordered ? '' : 'border-transparent'}
+        ${hoverEffect ? 'liquid-glass-hover' : ''}
+        ${glow ? 'border-pink-400/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.32),0_12px_36px_rgba(236,72,153,0.16)]' : ''}
         ${className}
       `}
       {...props}
