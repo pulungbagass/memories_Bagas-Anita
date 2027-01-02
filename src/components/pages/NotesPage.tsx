@@ -39,11 +39,31 @@ export const NotesPage: React.FC<NotesPageProps> = ({
   const unpinnedNotes = filteredNotes.filter((n) => !n.isPinned);
 
   const colorStyles: Record<string, { bg: string; border: string; badge: string }> = {
-    pink: { bg: 'bg-pink-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-pink-400/28', badge: 'bg-pink-500/20 text-pink-200 border border-pink-400/25' },
-    purple: { bg: 'bg-purple-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-purple-400/28', badge: 'bg-purple-500/20 text-purple-200 border border-purple-400/25' },
-    yellow: { bg: 'bg-amber-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-amber-400/28', badge: 'bg-amber-500/20 text-amber-200 border border-amber-400/25' },
-    blue: { bg: 'bg-sky-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-sky-400/28', badge: 'bg-sky-500/20 text-sky-200 border border-sky-400/25' },
-    green: { bg: 'bg-emerald-500/[0.09] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_28px_rgba(0,0,0,0.28)]', border: 'border-emerald-400/28', badge: 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/25' },
+    pink: {
+      bg: 'bg-[linear-gradient(155deg,rgba(48,22,38,0.72)_0%,rgba(22,14,28,0.68)_100%)] backdrop-blur-2xl backdrop-saturate-[190%] shadow-[inset_0_1px_0.5px_rgba(255,220,238,0.3),inset_1px_0_0_rgba(255,220,238,0.12),inset_0_-1.5px_2.5px_rgba(0,0,0,0.34),0_12px_32px_rgba(0,0,0,0.42)]',
+      border: 'border-pink-300/26',
+      badge: 'bg-pink-500/22 text-pink-200 border border-pink-300/28',
+    },
+    purple: {
+      bg: 'bg-[linear-gradient(155deg,rgba(36,24,54,0.72)_0%,rgba(18,14,32,0.68)_100%)] backdrop-blur-2xl backdrop-saturate-[190%] shadow-[inset_0_1px_0.5px_rgba(232,220,255,0.3),inset_1px_0_0_rgba(232,220,255,0.12),inset_0_-1.5px_2.5px_rgba(0,0,0,0.34),0_12px_32px_rgba(0,0,0,0.42)]',
+      border: 'border-purple-300/26',
+      badge: 'bg-purple-500/22 text-purple-200 border border-purple-300/28',
+    },
+    yellow: {
+      bg: 'bg-[linear-gradient(155deg,rgba(46,36,20,0.72)_0%,rgba(24,20,16,0.68)_100%)] backdrop-blur-2xl backdrop-saturate-[190%] shadow-[inset_0_1px_0.5px_rgba(255,240,200,0.28),inset_1px_0_0_rgba(255,240,200,0.12),inset_0_-1.5px_2.5px_rgba(0,0,0,0.34),0_12px_32px_rgba(0,0,0,0.42)]',
+      border: 'border-amber-300/26',
+      badge: 'bg-amber-500/22 text-amber-200 border border-amber-300/28',
+    },
+    blue: {
+      bg: 'bg-[linear-gradient(155deg,rgba(20,34,54,0.72)_0%,rgba(14,20,34,0.68)_100%)] backdrop-blur-2xl backdrop-saturate-[190%] shadow-[inset_0_1px_0.5px_rgba(210,235,255,0.3),inset_1px_0_0_rgba(210,235,255,0.12),inset_0_-1.5px_2.5px_rgba(0,0,0,0.34),0_12px_32px_rgba(0,0,0,0.42)]',
+      border: 'border-sky-300/26',
+      badge: 'bg-sky-500/22 text-sky-200 border border-sky-300/28',
+    },
+    green: {
+      bg: 'bg-[linear-gradient(155deg,rgba(18,40,34,0.72)_0%,rgba(12,24,22,0.68)_100%)] backdrop-blur-2xl backdrop-saturate-[190%] shadow-[inset_0_1px_0.5px_rgba(205,255,235,0.28),inset_1px_0_0_rgba(205,255,235,0.12),inset_0_-1.5px_2.5px_rgba(0,0,0,0.34),0_12px_32px_rgba(0,0,0,0.42)]',
+      border: 'border-emerald-300/26',
+      badge: 'bg-emerald-500/22 text-emerald-200 border border-emerald-300/28',
+    },
   };
 
   const renderNoteCard = (note: StickyNote) => {

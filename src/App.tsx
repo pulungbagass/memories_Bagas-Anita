@@ -4,6 +4,7 @@ import { FloatingNavBar, NavTab } from './components/ui/FloatingNavBar';
 import { AudioPlayerBar } from './components/ui/AudioPlayerBar';
 import { SettingsModal } from './components/ui/SettingsModal';
 import { GlobalBackground } from './components/ui/GlobalBackground';
+import { LiquidGlassDefs } from './components/ui/LiquidGlassDefs';
 import { UploadModal } from './components/forms/UploadModal';
 import { LetterModal } from './components/forms/LetterModal';
 import { NoteModal } from './components/forms/NoteModal';
@@ -289,6 +290,9 @@ export default function App() {
     <AudioProvider tracks={audios}>
       <AudioLogoutBridge stopSignal={audioStopSignal} />
       <div className="relative min-h-screen text-white font-sans selection:bg-pink-500/30 selection:text-pink-200 overflow-x-hidden">
+        {/* 0. Global SVG Refraction Filter Defs (zero-size, mobile-friendly) */}
+        <LiquidGlassDefs />
+
         {/* 0. Single Shared Interactive Dark Ambient Background */}
         <GlobalBackground />
 

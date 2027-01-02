@@ -47,7 +47,7 @@ export const GlassModal: React.FC<GlassModalProps> = ({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/55 backdrop-blur-md"
+            className="fixed inset-0 bg-black/68 backdrop-blur-lg"
           />
 
           {/* Liquid Glass Modal Content */}
