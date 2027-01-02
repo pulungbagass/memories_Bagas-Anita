@@ -23,11 +23,10 @@
 
 /* =========================================================
    TRUE APPLE LIQUID GLASS DESIGN SYSTEM
-   - High-readability faded dark-tinted translucent core
-   - Curved lens-edge refraction (SVG feDisplacementMap + radial sheen)
-   - Crisp specular top/left rim highlights + 3D inner depth shadow
+   Wrapped in @layer components so Tailwind v4 utilities
+   (absolute, fixed, sticky, z-*, etc.) always take priority.
    ========================================================= */
-
+@layer components {
 .liquid-glass,
 .glass-panel,
 .glass-card {
@@ -93,7 +92,7 @@
     0 2px 10px rgba(0, 0, 0, 0.28);
 }
 
-/* Curved refractive rim sheen layer (never distorts or covers text) */
+/* Curved refractive rim sheen layer (sits at z-index: -1 inside isolation: isolate) */
 .liquid-glass::before,
 .glass-panel::before,
 .glass-card::before,
@@ -105,7 +104,7 @@
   border-radius: inherit;
   padding: 1px;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   background: linear-gradient(
     145deg,
     rgba(255, 255, 255, 0.34) 0%,
@@ -129,20 +128,13 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
   background: radial-gradient(
     120% 52% at 28% -8%,
     rgba(255, 255, 255, 0.16) 0%,
     rgba(255, 255, 255, 0.04) 40%,
     transparent 68%
   );
-}
-
-/* Ensure direct children render above refractive pseudo-layers */
-.liquid-glass-pill > *,
-.liquid-glass-strong > * {
-  position: relative;
-  z-index: 1;
 }
 
 /* Chromium real optical refraction enhancement via SVG feDisplacementMap */
@@ -302,6 +294,7 @@ select.glass-input option {
   );
   border-color: rgba(255, 255, 255, 0.3);
 }
+} /* end @layer components */
 
 /* =========================================================
    GLOBAL AMBIENT BACKGROUND ORBS & CLICK RIPPLE

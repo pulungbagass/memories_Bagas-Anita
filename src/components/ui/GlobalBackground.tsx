@@ -51,6 +51,7 @@ export const GlobalBackground: React.FC = () => {
 
       const timer = window.setTimeout(() => {
         setRipples((prev) => prev.filter((r) => r.id !== id));
+        timersRef.current = timersRef.current.filter((t) => t !== timer);
       }, 1500);
       timersRef.current.push(timer);
     },
